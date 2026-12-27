@@ -164,7 +164,8 @@ fetch("/api/locations?key=" + encodeURIComponent(key)).then(r => r.json()).then(
     const hue = Math.round(Math.min(i, 19) / 19 * 240);
     const color = "hsl(" + hue + ",85%,45%)";
     const symbol = r.game === "pakupakuman" ? "パ" : "平";
-    const label = [r.game, r.name, r.score + "点", r.city || "", r.region || "", r.country || "", r.created_at].join(" / ");
+    const jst = new Date(r.created_at.replace(" ", "T") + "Z").toLocaleString("ja-JP", { timeZone: "Asia/Tokyo" });
+    const label = [r.game, r.name, r.score + "点", r.city || "", r.region || "", r.country || "", jst].join(" / ");
     const div = document.createElement("div");
     const mark = document.createElement("span"); mark.textContent = symbol + " ";
     mark.style.color = color; mark.style.fontWeight = "bold";
