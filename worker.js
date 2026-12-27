@@ -159,11 +159,21 @@ fetch("/api/locations?key=" + encodeURIComponent(key)).then(r => r.json()).then(
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap" }).addTo(map);
   const list = document.getElementById("list");
   list.textContent = rows.length ? "" : "まだ記録がありません";
-  for (const r of rows) {
+  rows.forEach((r, i) => {
+    const hue = Math.round(Math.min(i, 19) / 19 * 240);
+    const color = "hsl(" + hue + ",85%,45%)";
+    const symbol = r.game === "pakupakuman" ? "パ" : "平";
     const label = [r.game, r.name, r.score + "点", r.city || "", r.region || "", r.country || "", r.created_at].join(" / ");
-    const div = document.createElement("div"); div.textContent = label; list.appendChild(div);
-    if (r.lat != null && r.lon != null) L.marker([r.lat, r.lon]).addTo(map).bindPopup(label);
-  }
+    const div = document.createElement("div");
+    const mark = document.createElement("span"); mark.textContent = symbol + " ";
+    mark.style.color = color; mark.style.fontWeight = "bold";
+    div.appendChild(mark); div.appendChild(document.createTextNode(label)); list.appendChild(div);
+    if (r.lat != null && r.lon != null) {
+      const icon = L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
+        html: '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';color:#fff;font-weight:bold;font-size:14px;line-height:24px;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">' + symbol + '</div>' });
+      L.marker([r.lat, r.lon], { icon }).addTo(map).bindPopup(label);
+    }
+  });
 }).catch(() => { document.getElementById("list").textContent = "取得できませんでした"; });
 </script></body></html>`;
 
