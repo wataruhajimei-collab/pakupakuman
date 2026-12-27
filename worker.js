@@ -149,7 +149,7 @@ const MAP_HTML = `<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プレイ場所マップ</title><link rel="apple-touch-icon" href="/map-icon.png"><meta name="apple-mobile-web-app-title" content="プレイ場所">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>html,body{height:100dvh;margin:0;font-family:sans-serif;overflow:hidden}body{display:flex;flex-direction:column}#map{height:55dvh;flex:none}#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;line-height:2;font-size:14px}#list div{cursor:pointer;border-bottom:1px solid #ddd;padding:4px 2px}</style></head>
+<style>html,body{height:100dvh;margin:0;font-family:sans-serif;overflow:hidden}body{display:flex;flex-direction:column}#map{height:55dvh;flex:none}#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;line-height:1.6;font-size:7px}#list div{cursor:pointer;border-bottom:1px solid #ddd;padding:4px 2px}</style></head>
 <body><div id="map"></div><div id="list">読み込み中…</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
