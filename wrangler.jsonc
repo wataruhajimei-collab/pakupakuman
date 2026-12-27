@@ -1,0 +1,12 @@
+{
+  "name": "pakupakuman",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-19",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "game-ranking-db",
+      "database_id": "64154907-3242-435b-9809-76b75ab545bc"
+    }
+  ]
+}
