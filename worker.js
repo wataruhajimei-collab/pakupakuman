@@ -149,7 +149,7 @@ const MAP_HTML = `<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>プレイ場所マップ</title><link rel="apple-touch-icon" href="/map-icon.png"><meta name="apple-mobile-web-app-title" content="プレイ場所">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<style>body{margin:0;font-family:sans-serif}#map{height:70dvh}#list{padding:12px;line-height:1.8}</style></head>
+<style>html,body{height:100dvh;margin:0;font-family:sans-serif;overflow:hidden}body{display:flex;flex-direction:column}#map{height:55dvh;flex:none}#list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;line-height:2;font-size:18px}#list div{cursor:pointer;border-bottom:1px solid #ddd;padding:4px 2px}</style></head>
 <body><div id="map"></div><div id="list">読み込み中…</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -172,7 +172,8 @@ fetch("/api/locations?key=" + encodeURIComponent(key)).then(r => r.json()).then(
     if (r.lat != null && r.lon != null) {
       const icon = L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
         html: '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';color:#fff;font-weight:bold;font-size:14px;line-height:24px;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">' + symbol + '</div>' });
-      L.marker([r.lat, r.lon], { icon }).addTo(map).bindPopup(label);
+      const marker = L.marker([r.lat, r.lon], { icon }).addTo(map).bindPopup(label);
+      div.addEventListener("click", () => { map.flyTo([r.lat, r.lon], Math.max(map.getZoom(), 12)); marker.openPopup(); });
     }
   });
 }).catch(() => { document.getElementById("list").textContent = "取得できませんでした"; });
