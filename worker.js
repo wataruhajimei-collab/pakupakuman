@@ -173,7 +173,7 @@ fetch("/api/locations?key=" + encodeURIComponent(key)).then(r => r.json()).then(
     if (r.lat != null && r.lon != null) {
       const icon = L.divIcon({ className: "", iconSize: [26, 26], iconAnchor: [13, 13],
         html: '<div style="width:24px;height:24px;border-radius:50%;background:' + color + ';color:#fff;font-weight:bold;font-size:14px;line-height:24px;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.5)">' + symbol + '</div>' });
-      const marker = L.marker([r.lat, r.lon], { icon }).addTo(map).bindPopup(label);
+      const marker = L.marker([r.lat, r.lon], { icon, zIndexOffset: (rows.length - i) * 10 }).addTo(map).bindPopup(label);
       div.addEventListener("click", () => { map.flyTo([r.lat, r.lon], Math.max(map.getZoom(), 12)); marker.openPopup(); });
     }
   });
